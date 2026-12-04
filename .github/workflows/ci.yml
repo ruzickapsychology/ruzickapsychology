@@ -20,7 +20,7 @@ jobs:
       # CI does not publish this build or send real consultation inquiries.
       NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ci-mocked-web3forms-only
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
