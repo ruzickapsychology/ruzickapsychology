@@ -35,7 +35,20 @@ export const REVIEW_APPROVALS = {
    * therapy, the postpartum guide) had no approval on record before today.
    */
   fixItAll: "2026-11-23",
+  /**
+   * User relayed 13 Dec 2026 that Dr. Ruzicka approved the five December
+   * couples posts after reading them on staging ("approved by her").
+   */
+  couplesPostsDec13: "2026-12-13",
 } as const;
+
+const COUPLES_POSTS_DEC13: readonly string[] = [
+  "/blog/imago-dialogue-step-by-step",
+  "/blog/attachment-styles-in-relationships",
+  "/blog/does-couples-therapy-work",
+  "/blog/mental-load-in-relationships",
+  "/blog/how-to-communicate-with-your-partner",
+];
 
 const HELD_PAGES: readonly string[] = [
   "/resources",
@@ -56,6 +69,8 @@ const under = (path: string, root: string) =>
 
 /** ISO date (YYYY-MM-DD) of the approval on record that covers the page. */
 export function approvalFor(path: string, publishedOn?: string): string {
+  if (COUPLES_POSTS_DEC13.includes(path))
+    return REVIEW_APPROVALS.couplesPostsDec13;
   const date =
     under(path, "/guides") || NEW_PAGES.includes(path)
       ? REVIEW_APPROVALS.fixItAll
