@@ -62,7 +62,6 @@ const publicContentSecurityPolicy = contentSecurityPolicy({
   "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
   "connect-src": [
     "'self'",
-    "https://api.web3forms.com",
     "https://eseospace-leads.vercel.app",
     "https://*.sanity.io",
     "https://*.api.sanity.io",
@@ -71,7 +70,7 @@ const publicContentSecurityPolicy = contentSecurityPolicy({
     "https://*.vercel-insights.com",
   ],
   "frame-src": ["'self'", "https://maps.google.com", "https://www.google.com"],
-  "form-action": ["'self'", "https://api.web3forms.com"],
+  "form-action": ["'self'"],
   "manifest-src": ["'self'"],
   "worker-src": ["'self'", "blob:"],
 });

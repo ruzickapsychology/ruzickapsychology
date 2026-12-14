@@ -62,7 +62,7 @@ Use `npm run verify:quick` for normal code and content edits. Use `npm run verif
 
 ## What This Is
 
-This is a static marketing site for a solo therapy practice: Dr. Christina Ruzicka in Rochester, New York. It uses Next.js App Router, plain CSS with colocated CSS Modules, an embedded Sanity Studio, Vercel Analytics, and Web3Forms. Booking and intake happen off-site through the SimplePractice Client Portal link.
+This is a static marketing site for a solo therapy practice: Dr. Christina Ruzicka in Rochester, New York. It uses Next.js App Router, plain CSS with colocated CSS Modules, an embedded Sanity Studio, Vercel Analytics, and the eSEOspace lead relay for the contact form. Booking and intake happen off-site through the SimplePractice Client Portal link.
 
 ## Runtime Content
 
@@ -172,9 +172,9 @@ See `docs/cms.md`.
 
 ## Contact Form
 
-The contact form is a client component in `src/page-modules/contact/contact-form/index.tsx`. It submits directly to Web3Forms with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`, validates required fields, includes a honeypot, tracks successful human submissions, and shows client-side success/error states.
+The contact form is a client component in `src/page-modules/contact/contact-form/index.tsx`. It submits to the eSEOspace lead relay (`LEAD_ENDPOINT`, see `docs/forms-analytics.md`), validates required fields, includes a honeypot, tracks successful human submissions, and shows client-side success/error states.
 
-Do not reintroduce a server action unless the product goal changes. The current direct Web3Forms path keeps the site static and simple.
+Do not reintroduce a server action unless the product goal changes. The relay keeps the site static: the practice's Vercel team holds no mail credentials. Test only with an `@eseospace.com` address (delivered to eSEOspace, never the practice).
 
 ## Environment Variables
 
@@ -184,7 +184,6 @@ Set local variables in `.env.local` and production variables in Vercel. Keep `.e
 - `NEXT_PUBLIC_SANITY_DATASET`
 - `NEXT_PUBLIC_SANITY_API_VERSION`
 - `NEXT_PUBLIC_SITE_URL`
-- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
 - `GOOGLE_SITE_VERIFICATION`
 
 ## Ethics And Client-Specific Constraints

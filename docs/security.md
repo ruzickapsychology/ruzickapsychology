@@ -3,7 +3,7 @@
 ## Public Runtime
 
 - The marketing site is statically rendered where possible.
-- Contact submissions go directly to Web3Forms. Never expose a private server credential through a `NEXT_PUBLIC_` variable.
+- Contact submissions go to the eSEOspace lead relay, which holds the mail credentials. Never expose a private server credential through a `NEXT_PUBLIC_` variable.
 - Keep the contact honeypot, client-side validation, and explicit success/error states.
 
 ## Sanity
@@ -15,7 +15,7 @@
 ## External Content
 
 - Treat CMS links as untrusted input. Render only allow-listed Portable Text marks and add safe `rel` values to external links.
-- Keep the Content Security Policy aligned with Sanity Studio, Sanity image delivery, Google Maps, Vercel analytics, Web3Forms, and the eSEOspace phone-tap counter (`https://eseospace-leads.vercel.app` in the public `connect-src`). Add a source only when a shipped feature needs it.
+- Keep the Content Security Policy aligned with Sanity Studio, Sanity image delivery, Google Maps, Vercel analytics, and the eSEOspace phone-tap counter and lead relay (`https://eseospace-leads.vercel.app` in the public `connect-src`). Add a source only when a shipped feature needs it.
 
 ## Dependencies
 

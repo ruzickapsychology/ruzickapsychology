@@ -9,12 +9,12 @@ test("a visitor can compare couples therapy fees and recover from a failed inqui
   page,
 }, testInfo) => {
   let attempts = 0;
-  await page.route("https://api.web3forms.com/submit", (route) => {
+  await page.route("https://eseospace-leads.vercel.app/api/lead", (route) => {
     attempts += 1;
     return route.fulfill({
       status: attempts === 1 ? 503 : 200,
       contentType: "application/json",
-      body: JSON.stringify({ success: attempts > 1 }),
+      body: JSON.stringify({ ok: attempts > 1 }),
     });
   });
   await page.goto("/");

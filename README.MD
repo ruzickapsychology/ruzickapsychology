@@ -1,6 +1,6 @@
 # Ruzicka Psychology
 
-Static marketing site for Dr. Christina Ruzicka's therapy practice in Rochester, New York. Built with Next.js App Router, TypeScript, plain CSS with colocated CSS Modules, an embedded Sanity Studio, Vercel Analytics, and Web3Forms.
+Static marketing site for Dr. Christina Ruzicka's therapy practice in Rochester, New York. Built with Next.js App Router, TypeScript, plain CSS with colocated CSS Modules, an embedded Sanity Studio, Vercel Analytics, and the eSEOspace lead relay for the contact form.
 
 ## Quick Start
 
@@ -45,13 +45,10 @@ NEXT_PUBLIC_SANITY_PROJECT_ID=vq39ihmt
 NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2026-06-24
 NEXT_PUBLIC_SITE_URL=https://www.ruzickapsychology.com
-NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=
 GOOGLE_SITE_VERIFICATION=
 ```
 
 `NEXT_PUBLIC_SITE_URL` drives canonicals, OpenGraph, sitemap, and robots output. Keep it pointed at the production domain unless you intentionally want preview-specific SEO output.
-
-`NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` is a public Web3Forms access key. The form submits directly from the browser, so this value is expected to be public.
 
 ## Project Shape
 
@@ -112,9 +109,7 @@ npm run sanity:repair-keys
 
 ## Contact Form
 
-The contact form lives in `src/page-modules/contact/contact-form/index.tsx`. It submits directly to Web3Forms, includes basic validation and a honeypot, shows success/error UI, and tracks `inquiry_submitted` with Vercel Analytics.
-
-To enable delivery, create a Web3Forms access key for the recipient inbox and set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+The contact form lives in `src/page-modules/contact/contact-form/index.tsx`. It submits to the eSEOspace lead relay (see `docs/forms-analytics.md`), includes basic validation and a honeypot, shows success/error UI, and tracks `inquiry_submitted` with Vercel Analytics. No env var is needed for delivery.
 
 ## Deploy
 
@@ -124,7 +119,6 @@ Deploy to Vercel from GitHub. Required production environment variables:
 - `NEXT_PUBLIC_SANITY_DATASET`
 - `NEXT_PUBLIC_SANITY_API_VERSION`
 - `NEXT_PUBLIC_SITE_URL`
-- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
 - `GOOGLE_SITE_VERIFICATION` if Search Console verification is needed
 
 After changing Vercel env vars, redeploy.
@@ -161,5 +155,5 @@ For CMS or launch changes, also spot-check:
 - Build fails with missing Sanity env vars: add the `NEXT_PUBLIC_SANITY_*` variables in Vercel and redeploy.
 - `/studio` 404s on Vercel: confirm the latest deployment built successfully and the Sanity public env vars exist in that environment.
 - Pages render blank: the required Sanity singleton is missing or unreachable. Seed the dataset or inspect the query in Studio Vision.
-- Contact form does not send: confirm `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` is set in the browser environment and that Web3Forms accepts the key.
+- Contact form does not send: check the browser console for a Content Security Policy block on `eseospace-leads.vercel.app`, then ask eSEOspace to check the relay logs.
 - Lighthouse flags image delivery: check `docs/performance.md` before changing image code.

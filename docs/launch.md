@@ -11,7 +11,6 @@ Steps that happen outside the codebase for launch, search, and acquisition.
    - `NEXT_PUBLIC_SANITY_DATASET`
    - `NEXT_PUBLIC_SANITY_API_VERSION`
    - `NEXT_PUBLIC_SITE_URL`
-   - `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
    - `GOOGLE_SITE_VERIFICATION`, when Search Console is ready
 4. Redeploy after adding env vars.
 5. Open the preview URL and check `/`, `/studio`, `/contact`, and `/blog`.
@@ -45,12 +44,13 @@ Before launch:
 
 ## 4. Contact Form
 
-The contact form submits directly to Web3Forms with `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+The contact form submits to the eSEOspace lead relay (see `docs/forms-analytics.md`).
 
 Before launch:
 
-1. Confirm the access key belongs to the intended recipient inbox.
-2. Submit a test inquiry from production.
+1. Confirm the relay's recipient for this site is the intended inbox.
+2. Submit a test inquiry from production with an `@eseospace.com` email address
+   (it goes to eSEOspace only, never the practice).
 3. Confirm the email arrives.
 4. Confirm the success toast and flower state display.
 5. Confirm the privacy/minimization and emergency note appears near submit.
@@ -60,8 +60,8 @@ Before launch:
 ## 5. Privacy And Providers
 
 1. Review `/privacy` with the practice owner before launch.
-2. Confirm it accurately names the providers currently in use: Web3Forms,
-   Vercel hosting/analytics, and Sanity content delivery.
+2. Confirm it accurately names the providers currently in use: eSEOspace and
+   Mailgun (form delivery), Vercel hosting/analytics, and Sanity content delivery.
 3. Run `npm run privacy:check`.
 4. Re-review the notice whenever a form, analytics, hosting, or content
    provider changes.
