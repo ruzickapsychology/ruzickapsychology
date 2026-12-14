@@ -50,7 +50,7 @@ Avoid a generic page builder unless the client needs frequent structural page ch
 
 ## 6. Forms
 
-- Create a Web3Forms key or replace the provider intentionally.
+- Point the form at a delivery service you control (this site uses the eSEOspace lead relay).
 - Keep spam protection and validation.
 - Test local and production submissions.
 - Verify success and error states.

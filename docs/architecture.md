@@ -110,7 +110,7 @@ Markdown files in `src/content/blog/` are seed fixtures, not runtime posts.
 
 ## Forms And Analytics
 
-The contact form is client-side and posts directly to Web3Forms. See `docs/forms-analytics.md`.
+The contact form is client-side and posts to the eSEOspace lead relay. See `docs/forms-analytics.md`.
 
 Tracked events:
 

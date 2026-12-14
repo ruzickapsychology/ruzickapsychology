@@ -63,10 +63,10 @@ test("stacked biography scrolls without the portrait covering its text", async (
 test("successful inquiry preserves the form footprint and shows confirmation", async ({
   page,
 }, testInfo) => {
-  await page.route("https://api.web3forms.com/submit", (route) =>
+  await page.route("https://eseospace-leads.vercel.app/api/lead", (route) =>
     route.fulfill({
       contentType: "application/json",
-      body: JSON.stringify({ success: true }),
+      body: JSON.stringify({ ok: true }),
     }),
   );
   await page.goto("/contact");

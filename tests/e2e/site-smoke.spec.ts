@@ -443,12 +443,15 @@ test("home header becomes solid after scrolling past the hero", async ({
 test("contact success bloom renders without submitting externally", async ({
   page,
 }) => {
-  await page.route("https://api.web3forms.com/submit", async (route) => {
-    await route.fulfill({
-      contentType: "application/json",
-      body: JSON.stringify({ success: true }),
-    });
-  });
+  await page.route(
+    "https://eseospace-leads.vercel.app/api/lead",
+    async (route) => {
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true }),
+      });
+    },
+  );
 
   await page.goto("/contact");
   await page.getByLabel("First name").fill("Test");
@@ -464,13 +467,16 @@ test("contact success bloom renders without submitting externally", async ({
 });
 
 test("contact delivery errors are announced and focused", async ({ page }) => {
-  await page.route("https://api.web3forms.com/submit", async (route) => {
-    await route.fulfill({
-      status: 500,
-      contentType: "application/json",
-      body: JSON.stringify({ success: false, message: "Unavailable" }),
-    });
-  });
+  await page.route(
+    "https://eseospace-leads.vercel.app/api/lead",
+    async (route) => {
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: false }),
+      });
+    },
+  );
 
   await page.goto("/contact");
   await page.getByLabel("First name").fill("Test");

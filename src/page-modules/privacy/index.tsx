@@ -38,11 +38,23 @@ export function PrivacyPage() {
               message.
             </Text>
             <Text>
-              The form is delivered through Web3Forms. Please use it for
-              scheduling questions or a brief general note. Do not use it for
-              emergencies, detailed medical information, or highly sensitive
-              clinical history. Submitting the form does not establish a
+              The form is delivered by eSEOspace, the practice&apos;s website
+              agency, which emails it to the practice through Mailgun and keeps
+              a copy of each inquiry so it can confirm the form is working and
+              see how inquiries find the website. Please use it for scheduling
+              questions or a brief general note. Do not use it for emergencies,
+              detailed medical information, or highly sensitive clinical
+              history. Submitting the form does not establish a
               psychologist-client relationship.
+            </Text>
+            <Text>
+              Along with what you type, an inquiry includes how you reached the
+              site (for example a search engine, a referring site, or an ad
+              campaign name), the page you first landed on, when you first
+              visited, how many pages you viewed, your approximate location and
+              IP address, and your device and browser. Your browser keeps the
+              visit details on your device until you send the form; they are not
+              sent anywhere unless you submit it.
             </Text>
           </Stack>
 

@@ -16,6 +16,7 @@ import {
 } from "@/components/form-field";
 import { Eyebrow, Text } from "@/components/typography";
 import { cn } from "@/lib/class-names";
+import { readVisitSource } from "@/lib/lead-source";
 import { HEADER_SENTINEL_ID } from "@/components/header-sentinel";
 import styles from "./styles.module.css";
 
@@ -25,7 +26,13 @@ type InquiryState = {
 };
 
 const initialState: InquiryState = { status: "idle" };
-const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+/**
+ * eSEOspace lead relay: emails the inquiry to the practice (BCC eSEOspace),
+ * screens it with the fleet spam rules and keeps it in the agency's leads
+ * backend. The practice's hosting has no mail credentials, so delivery runs
+ * on the agency's service; recipients are fixed there, not sent from here.
+ */
+export const LEAD_ENDPOINT = "https://eseospace-leads.vercel.app/api/lead";
 const successTransitionMs = 420;
 /**
  * Text honeypot. Its name and label must not look like anything a browser or
@@ -149,31 +156,22 @@ export function ContactForm({ note }: { note?: string }) {
       return;
     }
 
-    if (!accessKey) {
-      setState({
-        status: "error",
-        message: "The form isn't fully configured yet. Please email directly.",
-      });
-      return;
-    }
-
     submissionInFlight.current = true;
     setPending(true);
     const transitionStartedAt = window.performance.now();
 
     try {
       const payload = {
-        access_key: accessKey,
-        subject: `New consultation inquiry - ${firstName} ${lastName}`,
-        from_name: "Ruzicka Psychology Website",
-        botcheck: false,
-        name: `${firstName} ${lastName}`.trim(),
+        site: "ruzickapsychology.com",
+        firstName,
+        lastName,
         email,
-        phone: String(formData.get("phone") ?? "").trim() || "-",
-        message: "Consultation inquiry from the website contact form.",
+        phone: String(formData.get("phone") ?? "").trim(),
+        page: window.location.pathname,
+        src: readVisitSource(),
       };
 
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch(LEAD_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -183,8 +181,8 @@ export function ContactForm({ note }: { note?: string }) {
       });
       const result = await res.json().catch(() => null);
 
-      if (!res.ok || !result?.success) {
-        throw new Error(result?.message ?? "Web3Forms submission failed");
+      if (!res.ok || !result?.ok) {
+        throw new Error("Lead relay submission failed");
       }
 
       const elapsed = window.performance.now() - transitionStartedAt;

@@ -7,11 +7,9 @@ import { track } from "@vercel/analytics";
 import {
   ContactForm,
   HONEYPOT_FIELD,
+  LEAD_ENDPOINT,
 } from "@/page-modules/contact/contact-form";
 
-vi.hoisted(() => {
-  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY = "test-only-key";
-});
 vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
 
 function fillRequired() {
@@ -58,7 +56,7 @@ describe("contact form delivery", () => {
   it("tracks once after successful delivery and preserves a focused success confirmation", async () => {
     const fetchMock = vi
       .fn()
-      .mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
+      .mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     vi.stubGlobal("fetch", fetchMock);
     render(<ContactForm />);
     fillRequired();
@@ -72,6 +70,15 @@ describe("contact form delivery", () => {
     );
     await waitFor(() => expect(confirmation).toHaveFocus());
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(LEAD_ENDPOINT);
+    const sent = JSON.parse(init.body);
+    expect(sent).toMatchObject({
+      site: "ruzickapsychology.com",
+      firstName: "Test",
+      email: "test@example.com",
+    });
+    expect(sent).not.toHaveProperty("access_key");
     expect(track).toHaveBeenCalledExactlyOnceWith("inquiry_submitted");
     fireEvent.click(screen.getByRole("button", { name: "Dismiss message" }));
     expect(confirmation).toBeInTheDocument();
@@ -81,7 +88,7 @@ describe("contact form delivery", () => {
   it("confirms delivery even when analytics throws", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ success: true }),
+      json: async () => ({ ok: true }),
     });
     vi.stubGlobal("fetch", fetchMock);
     vi.mocked(track).mockImplementationOnce(() => {

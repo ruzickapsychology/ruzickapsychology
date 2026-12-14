@@ -8,10 +8,10 @@ It is a client component that:
 
 - Validates required fields in the browser.
 - Uses a local text honeypot with a meaningless name (`HONEYPOT_FIELD`, never
-  `company`, `url` or anything else browsers autofill) and the Web3Forms reserved
-  `botcheck` checkbox honeypot.
-- Submits directly to `https://api.web3forms.com/submit`.
-- Uses `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+  `company`, `url` or anything else browsers autofill) and a hidden `botcheck`
+  checkbox honeypot.
+- Submits JSON to the eSEOspace lead relay (`LEAD_ENDPOINT`, `https://eseospace-leads.vercel.app/api/lead`), with the visit record from `src/lib/lead-source.ts`
+  (first and latest outside touch, landing page, pages viewed). No site env var is needed.
 - Labels every form control visibly and for assistive technology and shows keyboard focus
   styles on fields and submit/dismiss controls.
 - Reminds visitors to keep messages brief, avoid sensitive clinical details,
@@ -20,16 +20,27 @@ It is a client component that:
 - Shows a success flower state and toast after submission.
 - Tracks `inquiry_submitted` with Vercel Analytics only after a successful human submission.
 
-This direct-submit path is intentional. It keeps the site static and avoids maintaining a server action for simple email delivery.
+This direct-submit path is intentional. It keeps the site static: the practice's
+Vercel team holds no mail credentials, so delivery runs on eSEOspace's service.
 
-## Web3Forms Setup
+## Lead Relay (since 13 Dec 2026)
 
-1. Create an access key in Web3Forms for the recipient email.
-2. Add it to `.env.local` and Vercel as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
-3. Submit a local test inquiry.
-4. Confirm the email arrives and the success state appears.
+The relay lives in the eSEOspace `eseospace-leads` project (`api/lead.js`). For
+`ruzickapsychology.com` it:
 
-Because Web3Forms access keys are designed for client-side forms, the key is public. Do not put secret email-service API keys in a `NEXT_PUBLIC_*` variable.
+1. Accepts posts only from `https://www.ruzickapsychology.com` and the apex domain.
+2. Screens the inquiry with the eSEOspace fleet spam rules. Held spam and sales
+   pitches go to eSEOspace for review, never to the practice.
+3. Emails `Christina@ruzickapsychology.com` (fixed in the relay, never taken from the
+   request) from `no-reply@eseospace.com` with Reply-To set to the visitor, BCC
+   `hello@eseospace.com`, including a "where this lead came from" section.
+4. Stores the inquiry in the eSEOspace leads backend and counts it on the leads dashboard.
+
+Testing: an inquiry sent with an `@eseospace.com` email address, or from a local
+build (`http://localhost:*`), goes to `hello@eseospace.com` only, marked `[TEST]`,
+and is not counted. Never test with any other address: it emails the practice.
+
+To change the recipient, edit the relay's `SITES` entry, not this repo.
 
 ## Field Structure
 
@@ -45,7 +56,7 @@ Current fields:
 - Message.
 - Hidden text honeypot (`HONEYPOT_FIELD`). It was named `company` until 18 Nov 2026,
   when Chrome autofill filling it silently dropped real inquiries.
-- Hidden `botcheck` checkbox honeypot reserved by Web3Forms.
+- Hidden `botcheck` checkbox honeypot.
 
 If fields change, update the payload mapping and keep the email message readable.
 

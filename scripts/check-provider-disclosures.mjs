@@ -7,7 +7,7 @@ const privacyPath = path.join(
 );
 const privacySource = fs.readFileSync(privacyPath, "utf8");
 const requiredProviders = [
-  "Web3Forms",
+  "Mailgun",
   "Vercel",
   "Sanity",
   "Google Maps",

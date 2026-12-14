@@ -106,7 +106,7 @@ test("empty mobile submission keeps the invalid field label below the fixed head
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   // Never deliver an inquiry if form validation unexpectedly regresses.
-  await page.route("https://api.web3forms.com/submit", (route) =>
+  await page.route("https://eseospace-leads.vercel.app/api/lead", (route) =>
     route.abort(),
   );
   await page.goto("/contact");

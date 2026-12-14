@@ -21,7 +21,4 @@ export const publicEnv = {
     "NEXT_PUBLIC_SITE_URL",
     process.env.NEXT_PUBLIC_SITE_URL,
   ),
-  web3FormsAccessKey: optionalEnvValue(
-    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
-  ),
 };
