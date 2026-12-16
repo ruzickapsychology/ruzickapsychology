@@ -6,6 +6,7 @@ declare const styles: {
   readonly field: string;
   readonly inverse: string;
   readonly label: string;
+  readonly select: string;
   readonly textarea: string;
   readonly visuallyHidden: string;
 };

@@ -15,6 +15,7 @@ import {
 } from "@/config/workshop";
 import { getServiceGuideLinks } from "@/data/guides";
 import { ServicePage } from "@/page-modules/service";
+import { WorkshopPage } from "@/page-modules/workshop";
 
 export async function generateStaticParams() {
   return (await getServiceSlugsForBuild()).map((slug) => ({ slug }));
@@ -49,6 +50,16 @@ export default async function ServiceRoute(
     hasWorkshopCallout(path) ? getServicePage(WORKSHOP_SERVICE_SLUG) : null,
   ]);
   if (!service || !site) notFound();
+  if (definition.slug === WORKSHOP_SERVICE_SLUG) {
+    return (
+      <WorkshopPage
+        service={service}
+        site={site}
+        about={about}
+        practitionerReviewed={definition.practitionerReviewed}
+      />
+    );
+  }
   const workshop = workshopPage
     ? workshopCalloutFor(path, upcomingSessions(workshopPage))
     : null;

@@ -48,7 +48,7 @@ follow a shadcn-style composition contract while retaining CSS Modules.
   `DisclosureTrigger`, `DisclosureEyebrow`, `DisclosureTitle`, and
   `DisclosureContent`.
 - `form-field` — `Field`, `FieldLabel`, `FieldDescription`, `FieldError`,
-  `Input`, and `Textarea`.
+  `Input`, `Textarea`, and `Select` (native select with a drawn chevron).
   Controls own dimensions, borders, placeholder/focus styling and scroll clearance.
   Explicit default/inverse tones support paper and dark-image sections. Description
   and error refs support announced, focused form states.

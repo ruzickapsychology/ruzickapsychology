@@ -70,7 +70,7 @@ export const SERVICE_PAGES: readonly ServicePageDefinition[] = [
     title: "Stronger Together Couples Workshop",
     pageTitle: "Stronger Together Couples Workshop in Rochester, NY",
     description:
-      "Stronger Together is a monthly, skills-based couples workshop in Rochester, NY. Learn practical communication tools with guided partner exercises. $175 per couple, up to 6 couples.",
+      "Stronger Together is a 90-minute, skills-based couples workshop in Rochester, NY with Dr. Christina Ruzicka. Private partner practice, up to 6 couples, $175 per couple.",
     practitionerReviewed: true,
     contactLabel: "Stronger Together workshop",
   },

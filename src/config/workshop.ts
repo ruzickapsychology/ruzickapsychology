@@ -57,6 +57,26 @@ export function formatWorkshopSession(session: Session) {
   )} to ${sessionTime.format(new Date(session.endsAt))}`;
 }
 
+/** "Friday, January 8". */
+export function formatWorkshopDay(session: Pick<Session, "startsAt">) {
+  return sessionDay.format(new Date(session.startsAt));
+}
+
+/** "5:00 PM to 6:30 PM". */
+export function formatWorkshopTime(session: Session) {
+  return `${sessionTime.format(new Date(session.startsAt))} to ${sessionTime.format(
+    new Date(session.endsAt),
+  )}`;
+}
+
+/** Date choice in the request form: "Friday, January 8: <theme>". */
+export function workshopSessionOption(
+  session: Pick<Session, "startsAt"> & { title?: string },
+) {
+  const day = formatWorkshopDay(session);
+  return session.title ? `${day}: ${session.title}` : day;
+}
+
 export function hasWorkshopCallout(path: string) {
   return Object.hasOwn(WORKSHOP_CALLOUT_PAGES, path);
 }

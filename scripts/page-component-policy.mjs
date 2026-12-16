@@ -13,6 +13,7 @@ export function pageComponentViolations(source, filename = "page.tsx") {
   const sharedElements = new Map([
     ["input", "Input"],
     ["textarea", "Textarea"],
+    ["select", "Select"],
     ["label", "FieldLabel"],
     ["details", "DisclosureItem"],
     ["summary", "DisclosureTrigger"],

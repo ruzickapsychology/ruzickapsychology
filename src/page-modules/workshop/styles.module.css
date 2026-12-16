@@ -1,0 +1,108 @@
+.identity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  border-block: 1px solid var(--color-fg);
+  padding-block: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.facts dt {
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-body);
+}
+
+.facts dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.sessions {
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-8) 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .sessions {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+
+.session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-fg);
+  padding-top: var(--space-4);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.curriculum {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.curriculum li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.request {
+  scroll-margin-top: var(--fixed-header-offset);
+}
+
+.requestIntro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.faqList {
+  margin-top: var(--space-6);
+}
