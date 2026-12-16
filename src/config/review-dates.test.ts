@@ -3,6 +3,7 @@ import {
   approvalFor,
   formatReviewDate,
   lastReviewedFor,
+  REVIEWED_AGAIN,
 } from "@/config/review-dates";
 import { SPREAD_REVIEW_DATES } from "@/config/review-spread";
 
@@ -32,7 +33,7 @@ describe("lastReviewedFor (dates spread per user 23 Nov 2026)", () => {
   it("returns the spread date for a dated page and the approval for any other", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [path, date] of entries)
-      expect(lastReviewedFor(path)).toBe(date);
+      expect(lastReviewedFor(path)).toBe(REVIEWED_AGAIN[path] ?? date);
     expect(lastReviewedFor("/specialties/not-yet-dated")).toBe("2026-11-14");
     expect(lastReviewedFor("/blog/new-post", "2026-11-20")).toBe("2026-11-23");
   });
@@ -59,6 +60,13 @@ describe("lastReviewedFor (dates spread per user 23 Nov 2026)", () => {
     expect(firstPublished18Nov.length).toBeGreaterThan(0);
     for (const [path, date] of firstPublished18Nov)
       expect(date >= "2026-11-18" && date <= "2026-11-23", path).toBe(true);
+  });
+
+  it("uses the newer review for a page Dr. Ruzicka reviewed again", () => {
+    expect(lastReviewedFor("/specialties/group-therapy")).toBe("2026-12-16");
+    expect(
+      formatReviewDate(lastReviewedFor("/specialties/group-therapy")),
+    ).toBe("December 16, 2026");
   });
 
   it("formats the visible date without a timezone shift", () => {
