@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pageMetadata } from "@/config/seo";
-import { getAboutPage, getSiteSettings } from "@/data/cms";
+import { pageMetadata, upcomingSessions } from "@/config/seo";
+import {
+  WORKSHOP_SERVICE_SLUG,
+  hasWorkshopCallout,
+  workshopCalloutFor,
+} from "@/config/workshop";
+import { getAboutPage, getServicePage, getSiteSettings } from "@/data/cms";
 import { getGuide, getGuidePage } from "@/data/guides";
 import { guidePath } from "@/lib/guides";
 import { GuidePage } from "@/page-modules/guide-page";
@@ -49,7 +54,15 @@ export default async function PostpartumGuidePageRoute(
   const related = page.related
     .map((relatedSlug) => getGuidePage(GUIDE_SLUG, relatedSlug)?.page)
     .filter((item) => item !== undefined);
-  const [site, about] = await Promise.all([getSiteSettings(), getAboutPage()]);
+  const path = guidePath(GUIDE_SLUG, page.slug);
+  const [site, about, workshopPage] = await Promise.all([
+    getSiteSettings(),
+    getAboutPage(),
+    hasWorkshopCallout(path) ? getServicePage(WORKSHOP_SERVICE_SLUG) : null,
+  ]);
+  const workshop = workshopPage
+    ? workshopCalloutFor(path, upcomingSessions(workshopPage))
+    : null;
 
   return (
     <GuidePage
@@ -58,6 +71,7 @@ export default async function PostpartumGuidePageRoute(
       related={related}
       site={site}
       about={about}
+      workshop={workshop}
     />
   );
 }
