@@ -74,6 +74,7 @@ export function ServicePage({
   about,
   practitionerReviewed,
   guide = null,
+  workshop = null,
 }: {
   service: ServicePageContent;
   site: SiteSettings;
@@ -81,6 +82,8 @@ export function ServicePage({
   practitionerReviewed: boolean;
   /** Reader guide pages to feature, for services that have a guide. */
   guide?: { guide: GuideContent; pages: readonly GuidePageContent[] } | null;
+  /** Stronger Together workshop card, for couples pages (config/workshop). */
+  workshop?: { title: string; description: string; href: string } | null;
 }) {
   const reviewer = practitionerReviewed && about?.heading ? about : null;
   const faqJsonLd = faqPageJsonLd(
@@ -219,6 +222,19 @@ export function ServicePage({
         </ContentHeader>
         <PortableContent value={service.whatToExpect} variant="article" />
       </ContentSection>
+
+      {workshop ? (
+        <ContentSection size="compact" containerSize="md">
+          <EditorialLinkCard
+            href={workshop.href as Route}
+            eyebrow="Stronger Together couples workshop"
+            title={workshop.title}
+            description={workshop.description}
+            action="See dates and how to join →"
+            headingAs="h2"
+          />
+        </ContentSection>
+      ) : null}
 
       <ContentSection tone="feature" size="spacious" containerSize="md">
         <ContentHeader align="left" gap="none">

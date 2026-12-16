@@ -119,6 +119,17 @@ const studioContentSecurityPolicy = contentSecurityPolicy({
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: true,
+  async redirects() {
+    return [
+      {
+        // Short address for the Stronger Together workshop (flyers, listings,
+        // press). Temporary so it can point at a new landing page later.
+        source: "/stronger-together",
+        destination: "/specialties/group-therapy",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

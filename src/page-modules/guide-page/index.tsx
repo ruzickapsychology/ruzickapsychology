@@ -53,12 +53,15 @@ export function GuidePage({
   related,
   site,
   about = null,
+  workshop = null,
 }: {
   guide: GuideContent;
   page: GuidePageContent;
   related: readonly GuidePageContent[];
   site: SiteSettings | null;
   about?: AboutPageContent | null;
+  /** Stronger Together workshop card (config/workshop), for chosen pages. */
+  workshop?: { title: string; description: string; href: string } | null;
 }) {
   const path = guidePath(guide.slug, page.slug);
   const hubPath = guidePath(guide.slug);
@@ -165,6 +168,19 @@ export function GuidePage({
           headingAs="h2"
         />
       </ContentSection>
+
+      {workshop ? (
+        <ContentSection size="compact" containerSize="md">
+          <EditorialLinkCard
+            href={workshop.href as Route}
+            eyebrow="Stronger Together couples workshop"
+            title={workshop.title}
+            description={workshop.description}
+            action="See dates and how to join →"
+            headingAs="h2"
+          />
+        </ContentSection>
+      ) : null}
 
       {page.faqs.length ? (
         <ContentSection tone="feature" size="spacious" containerSize="md">
