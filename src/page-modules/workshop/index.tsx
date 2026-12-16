@@ -51,12 +51,13 @@ import { PRACTITIONER_LICENSE } from "@/config/site";
 import {
   formatWorkshopDay,
   formatWorkshopTime,
+  WORKSHOP_REQUEST_ID,
   workshopSessionOption,
 } from "@/config/workshop";
 import { WorkshopRequestForm } from "./request-form";
 import styles from "./styles.module.css";
 
-const REQUEST_ID = "request-a-place";
+const REQUEST_ID = WORKSHOP_REQUEST_ID;
 
 /** How a request moves from the public form to the private portal. */
 const JOIN_STEPS = [
@@ -209,7 +210,7 @@ export function WorkshopPage({
                   {formatWorkshopDay(session)}
                 </Eyebrow>
                 <Heading as="h3" size="item">
-                  {session.title ?? service.title}
+                  {session.title ?? "Theme to be announced"}
                 </Heading>
                 <Text variant="detail" tone="subdued">
                   {formatWorkshopTime(session)}

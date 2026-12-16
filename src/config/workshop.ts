@@ -10,6 +10,9 @@ export const WORKSHOP_SERVICE_SLUG = "group-therapy";
 /** Canonical workshop page. Cards link here, never to the short address. */
 export const WORKSHOP_PAGE_PATH = `/specialties/${WORKSHOP_SERVICE_SLUG}`;
 
+/** Anchor of the request-a-place form on the workshop page. */
+export const WORKSHOP_REQUEST_ID = "request-a-place";
+
 /** Short address for flyers, listings and press; redirects to the page. */
 export const WORKSHOP_SHORT_PATH = "/stronger-together";
 
