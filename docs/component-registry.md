@@ -48,7 +48,7 @@ follow a shadcn-style composition contract while retaining CSS Modules.
   `DisclosureTrigger`, `DisclosureEyebrow`, `DisclosureTitle`, and
   `DisclosureContent`.
 - `form-field` — `Field`, `FieldLabel`, `FieldDescription`, `FieldError`,
-  `Input`, and `Textarea`.
+  `Input`, `Textarea`, and `Select` (native select with a drawn chevron).
   Controls own dimensions, borders, placeholder/focus styling and scroll clearance.
   Explicit default/inverse tones support paper and dark-image sections. Description
   and error refs support announced, focused form states.
@@ -70,6 +70,8 @@ follow a shadcn-style composition contract while retaining CSS Modules.
 - `site-header`, `site-footer` — public-site chrome.
 - `mobile-cta` — fixed inquiry + call bar below 1024px; the site shell reserves
   `--mobile-cta-clearance` so the footer is never covered.
+- `mobile-inquiry-link` — the bar's main action: /contact, or the request form
+  on the Stronger Together page.
 - `breadcrumbs`, `breadcrumb-trail` — visible hierarchy and matching JSON-LD.
 - `json-ld` — safely serialized structured-data script output.
 - `header-sentinel` — transparent-header scroll boundary.

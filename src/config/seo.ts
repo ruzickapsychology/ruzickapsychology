@@ -305,8 +305,8 @@ export function serviceEventsJsonLd(
   return upcomingSessions(service, now).map((session) => ({
     "@context": "https://schema.org",
     "@type": "Event",
-    name: service.title,
-    description: service.intro,
+    name: session.title ? `${service.title}: ${session.title}` : service.title,
+    description: session.summary ?? service.intro,
     url,
     startDate: session.startsAt,
     endDate: session.endsAt,

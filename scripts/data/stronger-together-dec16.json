@@ -1,0 +1,105 @@
+{
+  "_note": "Stronger Together page copy, 16 Dec 2026. Facts only from Dr. Ruzicka's emails of 16 Dec 2026 and the live page. Markdown fields become Portable Text.",
+  "summary": "Reconnect with intention. Stronger Together is a recurring, small-group couples workshop where partners learn and privately practice practical tools for communicating, understanding recurring patterns, and building deeper connection.",
+  "intro": "You do not have to wait until your relationship is in crisis to give it meaningful care. Stronger Together is a 90-minute, skills-based workshop where couples learn one relationship pattern at a time, practice privately with each other, and leave with tools to use at home.",
+  "overview": "Stronger Together is a recurring, skills-based couples workshop facilitated by Dr. Christina Ruzicka, a licensed clinical psychologist and Certified Imago Relationship Therapist. Each 90-minute workshop helps couples understand one relationship pattern, practice a structured conversation privately with each other, and leave with concrete tools to use at home.\n\nIt is not the same workshop repeated each month. Each session takes up a different part of connection and stands on its own, so you can come once without a long-term commitment. Couples who return keep building their skills and add new pages to their own Stronger Together workbook.\n\nHealthy relationships deserve intentional care before a crisis develops. Stronger Together is for committed couples who want to invest in their relationship now, whether you feel stuck in the same conversations or simply want to keep ordinary disconnection from growing into something larger.\n\nWorkshops meet on Friday evenings from 5:00 to 6:30 p.m. at 1577 South Ave. in Rochester, with up to six couples. The fee is $175 per couple and includes the workshop, all guided exercises, and your workbook pages.",
+  "commonConcerns": [
+    "You love each other and are committed, but keep getting stuck in the same patterns",
+    "You feel more like roommates, co-parents, or household managers than partners",
+    "Difficult topics turn into criticism, defensiveness, shutting down, or escalation",
+    "You want to keep ordinary disconnection from becoming a larger problem",
+    "You are in couples therapy and want more structured skills practice",
+    "You are not ready for weekly couples therapy but still want to invest in your relationship",
+    "You are in a demanding season, such as a new baby, parenting, career pressure, a blended family, or another major transition",
+    "You would value learning alongside other committed couples"
+  ],
+  "approachHeading": "Brief teaching, private practice, and tools to take home",
+  "approachBody": "Every workshop has a focused learning outcome. The evening combines brief teaching, facilitator guidance, fictional examples, private guided dialogue with your partner, structured skills practice, and limited group discussion. You leave with a take-home plan and new pages for your workbook.\n\nStronger Together is not a general relationship discussion group. It is a structured, professionally developed curriculum that draws on Christina's training in Imago Relationship Therapy, with more guided practice than a lecture or seminar.\n\nOver time, the curriculum helps couples:\n\n- Recognize the pattern they get caught in\n- Slow down and understand one another more fully\n- Express needs as clear, workable requests\n- Repair connection after hurt or disconnection\n- Notice and respond to everyday chances for closeness\n- Work together with more visibility, clarity, and reliability\n\nEach workshop aims to give you at least one meaningful conversation and one realistic practice to continue at home.",
+  "whatToExpect": "### Your conversations stay private\n\nPersonal conversations between partners stay private. Couples are spaced throughout the room during dialogue exercises, and sound machines help protect privacy. You choose your level of involvement and are never required to share private relationship details with the group.\n\nGroup discussion focuses on common patterns, fictional examples, and what participants noticed about the communication process, not the private content of anyone's conversation.\n\n### Screening comes first\n\nBoth partners take part voluntarily and need to feel emotionally and physically safe doing relationship exercises together. Before attending, each partner privately completes a consent form and an individual suitability screening.\n\nThis workshop is not appropriate when there is:\n\n- Ongoing abuse, intimidation, coercive control, stalking, or fear of retaliation\n- Current physical or sexual violence\n- An active or undisclosed affair\n- An acute mental health, substance use, or relationship crisis\n- An immediate separation decision or high-conflict legal proceeding\n- A partner who feels pressured or unsafe participating\n- A situation in which speaking honestly could create danger afterward\n\nStronger Together is a psychoeducational workshop. It can add structured skills practice alongside couples therapy, but it is not a substitute for individualized couples therapy, crisis intervention, or safety planning.\n\nIf you are afraid of your partner, Willow Domestic Violence Center offers a free, confidential 24/7 hotline at (585) 222-SAFE (7233). If you are thinking about suicide or self-harm, call or text 988. In an emergency, call 911.",
+  "curriculum": [
+    {
+      "key": "curriculum-understanding-our-cycle",
+      "title": "Understanding Our Cycle",
+      "summary": "Recognizing the recurring pursue-withdraw (or protest-protect) pattern beneath conflict, and using a structured Imago Dialogue to slow conversations down, listen without immediately defending, and understand the feelings and needs beneath each partner's reactions."
+    },
+    {
+      "key": "curriculum-small-repairs",
+      "title": "Small Repairs, Stronger Trust",
+      "summary": "Exploring what a recurring complaint may be trying to say: naming the vulnerable feeling and longing beneath frustration, turning criticism into a clear and manageable request, and responding with a genuine yes, a thoughtful counteroffer, or a plan to revisit."
+    },
+    {
+      "key": "curriculum-after-the-fight",
+      "title": "After the Fight: Repairing Hurt and Rebuilding Connection",
+      "summary": "Recognizing when a conversation is no longer productive, pausing without abandoning each other, telling intent from impact, taking responsibility without collapsing into shame or defensiveness, and using a structured repair dialogue to find the way back to connection."
+    },
+    {
+      "key": "curriculum-turning-toward",
+      "title": "Turning Toward: Building Connection in Everyday Moments",
+      "summary": "Noticing the small ways partners reach for attention, reassurance, affection, or companionship, responding with presence or a believable return, and creating simple daily and weekly rituals that help both partners feel noticed and chosen."
+    }
+  ],
+  "sessions": [
+    {
+      "key": "session-2027-01-08",
+      "startsAt": "2027-01-08T22:00:00Z",
+      "endsAt": "2027-01-08T23:30:00Z",
+      "priceUsd": 175,
+      "title": "Seen, Supported, and on the Same Team",
+      "summary": "Mental load and invisible labor: how to talk about feeling overloaded without blame or keeping score, make invisible responsibilities visible, turn frustration into a clear teamwork request, and create one complete agreement with clear ownership, timing, support, and follow-through."
+    },
+    {
+      "key": "session-2027-02-05",
+      "startsAt": "2027-02-05T22:00:00Z",
+      "endsAt": "2027-02-05T23:30:00Z",
+      "priceUsd": 175
+    },
+    {
+      "key": "session-2027-03-05",
+      "startsAt": "2027-03-05T22:00:00Z",
+      "endsAt": "2027-03-05T23:30:00Z",
+      "priceUsd": 175
+    }
+  ],
+  "faqs": [
+    {
+      "key": "service-faq-group-therapy-0",
+      "question": "When is the next workshop?",
+      "answer": "Workshops usually meet on the first Friday of the month, from 5:00 to 6:30 p.m. The January workshop is on Friday, January 8, because of the New Year holiday. Upcoming dates and themes are listed on this page."
+    },
+    {
+      "key": "service-faq-group-therapy-fee",
+      "question": "What does the $175 fee include?",
+      "answer": "The 90-minute workshop, all guided exercises, and professionally designed workbook pages that you keep and add to over time. Payment is arranged privately, never through the website."
+    },
+    {
+      "key": "service-faq-group-therapy-commitment",
+      "question": "Do we need to come every month?",
+      "answer": "No. Each workshop stands alone, so you can attend once without a long-term commitment. Couples who return keep building their skills and add new pages to their Stronger Together workbook."
+    },
+    {
+      "key": "service-faq-group-therapy-1",
+      "question": "Is this the same as couples therapy?",
+      "answer": "No. Stronger Together is a psychoeducational workshop built around brief teaching, private guided exercises with your partner, and optional group discussion. Individualized couples therapy is tailored to one relationship's history, needs, and ongoing clinical work. The workshop can be a lower-commitment place to start, or added skills practice alongside couples therapy."
+    },
+    {
+      "key": "service-faq-group-therapy-2",
+      "question": "Do both partners participate?",
+      "answer": "Yes. Both partners attend and take part together, voluntarily. You practice listening, expressing needs, and making requests with guidance, so these skills feel more familiar and easier to use at home, even when emotions run high."
+    },
+    {
+      "key": "service-faq-group-therapy-3",
+      "question": "Will we have to share private relationship details?",
+      "answer": "No. Partner conversations are private, couples are spaced apart, and sound machines help protect privacy. You choose your level of involvement, and group discussion stays with common patterns and fictional examples."
+    },
+    {
+      "key": "service-faq-group-therapy-register",
+      "question": "How do we register?",
+      "answer": "Use the request form on this page, or email or call the office. Christina replies within 2 business days. Each partner then completes a consent form and an individual suitability screening through her secure client portal. Your place is confirmed once both forms are complete and she has confirmed the workshop is a good fit."
+    },
+    {
+      "key": "service-faq-group-therapy-refunds",
+      "question": "What is the cancellation and refund policy?",
+      "keep": true
+    }
+  ]
+}

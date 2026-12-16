@@ -10,6 +10,9 @@ export const WORKSHOP_SERVICE_SLUG = "group-therapy";
 /** Canonical workshop page. Cards link here, never to the short address. */
 export const WORKSHOP_PAGE_PATH = `/specialties/${WORKSHOP_SERVICE_SLUG}`;
 
+/** Anchor of the request-a-place form on the workshop page. */
+export const WORKSHOP_REQUEST_ID = "request-a-place";
+
 /** Short address for flyers, listings and press; redirects to the page. */
 export const WORKSHOP_SHORT_PATH = "/stronger-together";
 
@@ -55,6 +58,26 @@ export function formatWorkshopSession(session: Session) {
   return `${sessionDay.format(new Date(session.startsAt))}, ${sessionTime.format(
     new Date(session.startsAt),
   )} to ${sessionTime.format(new Date(session.endsAt))}`;
+}
+
+/** "Friday, January 8". */
+export function formatWorkshopDay(session: Pick<Session, "startsAt">) {
+  return sessionDay.format(new Date(session.startsAt));
+}
+
+/** "5:00 PM to 6:30 PM". */
+export function formatWorkshopTime(session: Session) {
+  return `${sessionTime.format(new Date(session.startsAt))} to ${sessionTime.format(
+    new Date(session.endsAt),
+  )}`;
+}
+
+/** Date choice in the request form: "Friday, January 8: <theme>". */
+export function workshopSessionOption(
+  session: Pick<Session, "startsAt"> & { title?: string },
+) {
+  const day = formatWorkshopDay(session);
+  return session.title ? `${day}: ${session.title}` : day;
 }
 
 export function hasWorkshopCallout(path: string) {

@@ -178,8 +178,52 @@ export const specialty = defineType({
               title: "Price in US dollars",
               type: "number",
             }),
+            defineField({
+              name: "title",
+              title: "Theme",
+              description:
+                "Optional. The session's theme, shown with its date (workshop pages).",
+              type: "string",
+            }),
+            defineField({
+              name: "summary",
+              title: "Theme summary",
+              description: "Optional. One or two sentences about this session.",
+              type: "text",
+              rows: 3,
+            }),
           ],
-          preview: { select: { title: "startsAt" } },
+          preview: { select: { title: "startsAt", subtitle: "title" } },
+        }),
+      ],
+    }),
+    defineField({
+      name: "curriculum",
+      title: "Workshop curriculum",
+      description:
+        "Workshop pages only: the sessions held so far, in order. Each one stands alone.",
+      type: "array",
+      hidden: ({ document }) => document?.pageStatus !== "published",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "curriculumSession",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Session title",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "summary",
+              title: "What couples practice",
+              type: "text",
+              rows: 4,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: "title", subtitle: "summary" } },
         }),
       ],
     }),

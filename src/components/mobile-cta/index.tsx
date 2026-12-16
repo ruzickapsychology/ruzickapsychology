@@ -1,9 +1,9 @@
 import { buttonVariants } from "@/components/button";
-import { CtaLink } from "@/components/cta-link";
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { getNavigationInquiryLabel } from "@/config/availability";
 import type { SiteSettings } from "@/data/cms";
 import { cn } from "@/lib/class-names";
+import { MobileInquiryLink } from "@/components/mobile-inquiry-link";
 import styles from "./styles.module.css";
 
 type MobileCtaProps = {
@@ -32,15 +32,12 @@ export function MobileCta({ siteSettings }: MobileCtaProps) {
       className={styles.bar}
     >
       {label ? (
-        <CtaLink
-          href="/contact"
-          event="mobile_cta_click"
+        <MobileInquiryLink
+          label={label}
           variant="primary"
           size="compact"
           className={cn(styles.action, styles.primary)}
-        >
-          {label}
-        </CtaLink>
+        />
       ) : null}
       {phone ? (
         <TrackedExternalLink

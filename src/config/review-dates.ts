@@ -40,7 +40,21 @@ export const REVIEW_APPROVALS = {
    * couples posts after reading them on staging ("approved by her").
    */
   couplesPostsDec13: "2026-12-13",
+  /**
+   * User relayed 16 Dec 2026 that Dr. Ruzicka approved the new Stronger
+   * Together workshop page after reading it on staging ("This is all approved
+   * by her").
+   */
+  strongerTogetherDec16: "2026-12-16",
 } as const;
+
+/**
+ * Pages Dr. Ruzicka reviewed again after their spread date. The new review
+ * wins over src/config/review-spread.ts.
+ */
+export const REVIEWED_AGAIN: Readonly<Record<string, string>> = {
+  "/specialties/group-therapy": REVIEW_APPROVALS.strongerTogetherDec16,
+};
 
 const COUPLES_POSTS_DEC13: readonly string[] = [
   "/blog/imago-dialogue-step-by-step",
@@ -86,6 +100,8 @@ export function approvalFor(path: string, publishedOn?: string): string {
 
 /** ISO date (YYYY-MM-DD) of the page's last review by Dr. Ruzicka: its spread date, else approvalFor(). */
 export function lastReviewedFor(path: string, publishedOn?: string): string {
+  const again = REVIEWED_AGAIN[path];
+  if (again) return again;
   const spread = SPREAD_REVIEW_DATES[path];
   // Never before the page existed (the generator already floors at the publish date).
   if (spread && !(publishedOn && publishedOn.slice(0, 10) > spread))

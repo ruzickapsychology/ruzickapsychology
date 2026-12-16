@@ -84,7 +84,12 @@ export type ServicePageContent = SpecialtyContent & {
     startsAt: string;
     endsAt: string;
     priceUsd?: number;
+    /** Workshop theme for this date, when the page has one. */
+    title?: string;
+    summary?: string;
   }>;
+  /** Workshop pages: sessions held so far, in order. */
+  curriculum: ReadonlyArray<{ _key?: string; title: string; summary: string }>;
   relatedPosts: ReadonlyArray<{
     _key?: string;
     slug: string;
@@ -586,7 +591,8 @@ const servicePageQuery = defineQuery(/* groq */ `
       "legacyAnswer": answer,
       "answerText": coalesce(pt::text(answerRichText), array::join(answer, " "))
     },
-    upcomingSessions[]{_key, startsAt, endsAt, priceUsd},
+    upcomingSessions[]{_key, startsAt, endsAt, priceUsd, title, summary},
+    curriculum[]{_key, title, summary},
     sources[]{_key, title, citation, url},
     relatedPosts[]->{
       "_key": _id,
@@ -919,6 +925,13 @@ export async function getServicePage(
         startsAt?: string;
         endsAt?: string;
         priceUsd?: number | null;
+        title?: string | null;
+        summary?: string | null;
+      }> | null;
+      curriculum?: Array<{
+        _key?: string;
+        title?: string | null;
+        summary?: string | null;
       }> | null;
       relatedPosts?: ServicePageContent["relatedPosts"];
       sources?: Array<{
@@ -982,6 +995,19 @@ export async function getServicePage(
               startsAt: session.startsAt,
               endsAt: session.endsAt,
               priceUsd: session.priceUsd ?? undefined,
+              title: session.title?.trim() || undefined,
+              summary: session.summary?.trim() || undefined,
+            },
+          ]
+        : [],
+    ),
+    curriculum: (doc.curriculum ?? []).flatMap((item) =>
+      item.title?.trim() && item.summary?.trim()
+        ? [
+            {
+              _key: item._key,
+              title: item.title.trim(),
+              summary: item.summary.trim(),
             },
           ]
         : [],

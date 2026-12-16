@@ -91,3 +91,18 @@ export const Textarea = forwardRef<
     />
   );
 });
+
+export const Select = forwardRef<
+  HTMLSelectElement,
+  ComponentProps<"select"> & ToneProps
+>(function Select({ className, tone = "default", ...props }, ref) {
+  return (
+    <select
+      ref={ref}
+      data-slot="select"
+      data-tone={tone}
+      className={cn(styles.control, styles.select, styles[tone], className)}
+      {...props}
+    />
+  );
+});

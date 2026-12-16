@@ -18,6 +18,7 @@ import { Eyebrow, Text } from "@/components/typography";
 import { cn } from "@/lib/class-names";
 import { readVisitSource } from "@/lib/lead-source";
 import { HEADER_SENTINEL_ID } from "@/components/header-sentinel";
+import { HONEYPOT_FIELD, LEAD_ENDPOINT } from "@/config/lead-relay";
 import styles from "./styles.module.css";
 
 type InquiryState = {
@@ -26,21 +27,8 @@ type InquiryState = {
 };
 
 const initialState: InquiryState = { status: "idle" };
-/**
- * eSEOspace lead relay: emails the inquiry to the practice (BCC eSEOspace),
- * screens it with the fleet spam rules and keeps it in the agency's leads
- * backend. The practice's hosting has no mail credentials, so delivery runs
- * on the agency's service; recipients are fixed there, not sent from here.
- */
-export const LEAD_ENDPOINT = "https://eseospace-leads.vercel.app/api/lead";
+export { HONEYPOT_FIELD, LEAD_ENDPOINT };
 const successTransitionMs = 420;
-/**
- * Text honeypot. Its name and label must not look like anything a browser or
- * password manager autofills (company, organization, address, url, name...):
- * Chrome fills off-screen fields it recognises, and a filled honeypot silently
- * drops a real visitor's inquiry. That happened with the old "company" field.
- */
-export const HONEYPOT_FIELD = "rp_hp_7k";
 const safetyNoteId = "contact-form-safety-note";
 
 function wait(ms: number) {

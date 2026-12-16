@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   WORKSHOP_CALLOUT_PAGES,
   WORKSHOP_PAGE_PATH,
+  formatWorkshopDay,
+  formatWorkshopTime,
   hasWorkshopCallout,
   workshopCalloutFor,
+  workshopSessionOption,
 } from "./workshop";
 
 const jan8 = {
@@ -39,5 +42,23 @@ describe("workshop callout", () => {
         /\b(fix|save|broken|guarantee)/i,
       );
     }
+  });
+});
+
+describe("workshop date labels", () => {
+  const session = {
+    startsAt: "2027-01-08T22:00:00Z",
+    endsAt: "2027-01-08T23:30:00Z",
+  };
+  it("names the day, the time and the theme in New York time", () => {
+    expect(formatWorkshopDay(session)).toBe("Friday, January 8");
+    expect(formatWorkshopTime(session)).toBe("5:00 PM to 6:30 PM");
+    expect(
+      workshopSessionOption({
+        ...session,
+        title: "Seen, Supported, and on the Same Team",
+      }),
+    ).toBe("Friday, January 8: Seen, Supported, and on the Same Team");
+    expect(workshopSessionOption(session)).toBe("Friday, January 8");
   });
 });
