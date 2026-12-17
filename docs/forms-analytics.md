@@ -58,8 +58,9 @@ directory link). Config is in `src/config/booking-gate.ts`; the page is
   `form: "booking"` and `page: "/book?to=psychologytoday"`, tracks
   `inquiry_submitted` with `{ form: "booking" }` after a delivered send, then
   sends the visitor on to the profile whether or not delivery worked (4-second
-  cap). Until the relay has a `booking` template, the email uses the normal
-  consultation subject and its "Sent from page" row shows the gate URL.
+  cap). The relay's `booking` template (17 Dec 2026) sends it as "Booking
+  started (Psychology Today) - Name", with a note that the visitor went on to
+  the profile and a follow-up is worthwhile if nothing arrives there.
 - A repeat visit in the same session skips the form (`sessionStorage`
   `rp_book_details`); a delivered contact-form inquiry sets the same key.
 - `<noscript>` keeps a direct link. The page is noindex and not in the sitemap.
