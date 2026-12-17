@@ -18,6 +18,7 @@ import { Eyebrow, Text } from "@/components/typography";
 import { cn } from "@/lib/class-names";
 import { readVisitSource } from "@/lib/lead-source";
 import { HEADER_SENTINEL_ID } from "@/components/header-sentinel";
+import { BOOKING_GATE_DONE_KEY } from "@/config/booking-gate";
 import { HONEYPOT_FIELD, LEAD_ENDPOINT } from "@/config/lead-relay";
 import styles from "./styles.module.css";
 
@@ -178,6 +179,13 @@ export function ContactForm({ note }: { note?: string }) {
         await wait(successTransitionMs - elapsed);
       }
 
+      // They just gave their details: the booking gate (/book) need not ask
+      // again this visit.
+      try {
+        window.sessionStorage.setItem(BOOKING_GATE_DONE_KEY, "1");
+      } catch {
+        // Storage blocked: the gate simply asks again.
+      }
       // Measurement must never change the result of a delivered inquiry.
       try {
         track("inquiry_submitted");

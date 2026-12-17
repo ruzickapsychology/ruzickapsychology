@@ -80,6 +80,8 @@ describe("contact form delivery", () => {
     });
     expect(sent).not.toHaveProperty("access_key");
     expect(track).toHaveBeenCalledExactlyOnceWith("inquiry_submitted");
+    // A sent inquiry also lets the booking gate (/book) skip its form.
+    expect(window.sessionStorage.getItem("rp_book_details")).toBe("1");
     fireEvent.click(screen.getByRole("button", { name: "Dismiss message" }));
     expect(confirmation).toBeInTheDocument();
     expect(track).toHaveBeenCalledTimes(1);

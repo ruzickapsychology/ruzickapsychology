@@ -56,6 +56,14 @@ export function PrivacyPage() {
               visit details on your device until you send the form; they are not
               sent anywhere unless you submit it.
             </Text>
+            <Text>
+              The Psychology Today links on this website first open a short form
+              here that asks for your name, email address and phone number. When
+              you continue, those details are emailed to the practice in the
+              same way as the contact form, so Dr. Ruzicka can follow up, and
+              you are then sent on to Psychology Today. What you enter there is
+              handled under Psychology Today&apos;s own privacy terms.
+            </Text>
           </Stack>
 
           <Stack as="section" gap="sm">
@@ -128,7 +136,7 @@ export function PrivacyPage() {
           </Stack>
 
           <Text variant="detail" tone="subdued">
-            Website information updated November 18, 2026.
+            Website information updated December 17, 2026.
           </Text>
         </Stack>
       </ContentSection>

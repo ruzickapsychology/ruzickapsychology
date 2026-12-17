@@ -42,6 +42,28 @@ and is not counted. Never test with any other address: it emails the practice.
 
 To change the recipient, edit the relay's `SITES` entry, not this repo.
 
+## Booking Gate (since 17 Dec 2026)
+
+Links to the Psychology Today profile open `/book?to=psychologytoday` on this
+site first (eSEOspace fleet rule: a short form before any external booking or
+directory link). Config is in `src/config/booking-gate.ts`; the page is
+`src/page-modules/book`.
+
+- The profile URL stays in Sanity (`siteSettings.externalProfiles`); the footer
+  rewrites practitioner-profile URLs to the gate at render time. Psychology
+  Today articles, the Imago profile, the SimplePractice client portal and
+  schema `sameAs` stay direct.
+- `/book` asks for name, email and phone (all required), with the same
+  honeypots plus a 1-second time trap. It posts to the relay with
+  `form: "booking"` and `page: "/book?to=psychologytoday"`, tracks
+  `inquiry_submitted` with `{ form: "booking" }` after a delivered send, then
+  sends the visitor on to the profile whether or not delivery worked (4-second
+  cap). Until the relay has a `booking` template, the email uses the normal
+  consultation subject and its "Sent from page" row shows the gate URL.
+- A repeat visit in the same session skips the form (`sessionStorage`
+  `rp_book_details`); a delivered contact-form inquiry sets the same key.
+- `<noscript>` keeps a direct link. The page is noindex and not in the sitemap.
+
 ## Field Structure
 
 Current fields:
@@ -71,7 +93,7 @@ Tracked events:
 
 - `consultation_cta_click` - primary consultation CTAs.
 - `client_portal_click` - Client Portal links.
-- `inquiry_submitted` - successful contact form delivery.
+- `inquiry_submitted` - successful contact form delivery (`{ form: "booking" }` from the `/book` gate).
 - `phone_click` - a practice phone link is activated.
 - `email_click` - a practice email link is activated.
 - `external_profile_click` - an external practice profile is opened.
