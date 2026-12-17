@@ -37,7 +37,7 @@ export const HEARD_OPTIONS = [
 
 type RequestState = { status: "idle" | "success" | "error"; message?: string };
 
-function TextField({
+export function TextField({
   id,
   label,
   ...props

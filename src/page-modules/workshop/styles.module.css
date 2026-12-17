@@ -106,3 +106,16 @@
 .faqList {
   margin-top: var(--space-6);
 }
+
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-fg);
+  padding-top: var(--space-5);
+}
+
+.scam {
+  border: 1px solid var(--color-fg);
+  padding: var(--space-4);
+}

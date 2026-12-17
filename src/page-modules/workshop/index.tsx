@@ -54,6 +54,15 @@ import {
   WORKSHOP_REQUEST_ID,
   workshopSessionOption,
 } from "@/config/workshop";
+import {
+  GIFT_PRICE_USD,
+  GIFT_SCAM_NOTICE,
+  GIFT_STEPS,
+  GIFT_TERMS,
+  GIFT_TERMS_NOTICE,
+  WORKSHOP_GIFT_ID,
+} from "@/config/workshop-gift";
+import { GiftRequestForm } from "./gift-form";
 import { WorkshopRequestForm } from "./request-form";
 import styles from "./styles.module.css";
 
@@ -168,6 +177,9 @@ export function WorkshopPage({
             {sessions.length > 1 ? (
               <TextLink href={"#upcoming" as Route}>See all dates</TextLink>
             ) : null}
+            <TextLink href={`#${WORKSHOP_GIFT_ID}` as Route}>
+              Give it as a gift
+            </TextLink>
           </div>
           {reviewer?.heading ? (
             <AuthorCard
@@ -340,6 +352,70 @@ export function WorkshopPage({
         <WorkshopRequestForm
           sessions={sessions.map((session) => workshopSessionOption(session))}
         />
+      </ContentSection>
+
+      <ContentSection
+        id={WORKSHOP_GIFT_ID}
+        tone="muted"
+        size="spacious"
+        layout="twoLg"
+        containerSize="xl"
+        align="start"
+        className={styles.request}
+      >
+        <div className={styles.requestIntro}>
+          <ContentHeader align="left" gap="none">
+            <ContentHeaderEyebrow variant="overline">
+              Give it as a gift
+            </ContentHeaderEyebrow>
+            <ContentHeaderTitle>
+              A Stronger Together gift certificate
+            </ContentHeaderTitle>
+          </ContentHeader>
+          <Text>
+            Give a couple you care about an evening of protected time together:
+            for Valentine&rsquo;s Day, an anniversary, a wedding or a new baby.{" "}
+            {`One certificate covers one workshop for one couple ($${GIFT_PRICE_USD}).`}
+          </Text>
+          <Text>
+            A gift is an invitation, not an obligation. Both partners should
+            want to come, and each completes the same private screening as every
+            couple before a place is confirmed.
+          </Text>
+          <ol className={styles.steps}>
+            {GIFT_STEPS.map((step, index) => (
+              <li key={step.title}>
+                <Eyebrow as="p" variant="label">
+                  {String(index + 1).padStart(2, "0")}
+                </Eyebrow>
+                <Heading as="h3" size="item">
+                  {step.title}
+                </Heading>
+                <Text variant="detail">{step.body}</Text>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.terms}>
+            <Heading as="h3" size="item">
+              Gift certificate terms
+            </Heading>
+            <Text variant="detail">{GIFT_TERMS_NOTICE}</Text>
+            <ul className={styles.list}>
+              {GIFT_TERMS.map((term) => (
+                <li key={term}>
+                  <Text variant="detail">{term}</Text>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.scam}>
+              <Text variant="detail">
+                <strong>{GIFT_SCAM_NOTICE.title}</strong>{" "}
+                {GIFT_SCAM_NOTICE.body}
+              </Text>
+            </div>
+          </div>
+        </div>
+        <GiftRequestForm />
       </ContentSection>
 
       <ContentSection tone="feature" size="spacious" containerSize="md">

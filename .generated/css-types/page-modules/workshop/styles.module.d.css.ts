@@ -7,8 +7,10 @@ declare const styles: {
   readonly list: string;
   readonly request: string;
   readonly requestIntro: string;
+  readonly scam: string;
   readonly session: string;
   readonly sessions: string;
   readonly steps: string;
+  readonly terms: string;
 };
 export = styles;
