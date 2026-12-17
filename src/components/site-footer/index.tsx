@@ -7,6 +7,7 @@ import { Stack } from "@/components/stack";
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { Eyebrow, Text } from "@/components/typography";
 import type { SiteSettings } from "@/data/cms";
+import { gateHref, profileGateTarget } from "@/config/booking-gate";
 import { FOOTER_NAV } from "@/config/site";
 import { cn } from "@/lib/class-names";
 import styles from "./styles.module.css";
@@ -120,16 +121,24 @@ export function SiteFooter({
                   ) : null}
                   {siteSettings.externalProfiles?.length ? (
                     <div className={styles.profileLinks}>
-                      {siteSettings.externalProfiles.map((profile) => (
-                        <TrackedExternalLink
-                          key={profile._key ?? profile.url}
-                          href={profile.url}
-                          event="external_profile_click"
-                          className={styles.profileLink}
-                        >
-                          {profile.label}
-                        </TrackedExternalLink>
-                      ))}
+                      {siteSettings.externalProfiles.map((profile) => {
+                        // Booking gate: profile links that take new clients
+                        // to a directory (Psychology Today) open /book first.
+                        const gate = profileGateTarget(profile.url);
+                        return (
+                          <TrackedExternalLink
+                            key={profile._key ?? profile.url}
+                            href={gate ? gateHref(gate) : profile.url}
+                            event="external_profile_click"
+                            target={gate ? "_self" : undefined}
+                            rel={gate ? "nofollow" : undefined}
+                            data-gate={gate ?? undefined}
+                            className={styles.profileLink}
+                          >
+                            {profile.label}
+                          </TrackedExternalLink>
+                        );
+                      })}
                     </div>
                   ) : null}
                   {licenses.map((license) => (
