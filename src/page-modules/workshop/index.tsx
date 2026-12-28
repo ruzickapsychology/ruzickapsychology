@@ -378,6 +378,11 @@ export function WorkshopPage({
             {`One certificate covers one workshop for one couple ($${GIFT_PRICE_USD}).`}
           </Text>
           <Text>
+            A meaningful wedding, engagement or anniversary gift. Couples
+            preparing for marriage are welcome, and so are couples who
+            aren&rsquo;t married.
+          </Text>
+          <Text>
             A gift is an invitation, not an obligation. Both partners should
             want to come, and each completes the same private screening as every
             couple before a place is confirmed.
