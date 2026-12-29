@@ -38,6 +38,7 @@ export const SITE_DEFAULT_DESCRIPTION =
 export const MAIN_NAV = [
   { label: "About", href: "/about" },
   { label: "Specialties", href: "/specialties" },
+  { label: "Couples Workshop", href: "/specialties/group-therapy" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },

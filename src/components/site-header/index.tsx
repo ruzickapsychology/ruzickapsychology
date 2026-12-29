@@ -34,6 +34,13 @@ function isTransparentPage(pathname: string) {
   return TRANSPARENT_PAGES.includes(normalizePathname(pathname));
 }
 
+/** Most specific menu match, so one nested page never marks two items. */
+function activeNavigationHref(pathname: string) {
+  return MAIN_NAV.map((item): string => item.href)
+    .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0];
+}
+
 function restorePageInteraction() {
   document.body.style.overflow = "";
   for (const element of document.querySelectorAll<HTMLElement>(
@@ -213,6 +220,7 @@ export function SiteHeader({
 
   const wordmark = light ? styles.lightText : styles.darkText;
   const navigationLinks = MAIN_NAV.filter((item) => item.href !== "/contact");
+  const activeHref = activeNavigationHref(pathname ?? "/");
   const mobilePrimaryLinks = navigationLinks.filter(
     (item) => item.href !== "/faq",
   );
@@ -261,7 +269,7 @@ export function SiteHeader({
         <nav aria-label="Primary navigation" className={styles.desktopNav}>
           {navigationLinks.map((item) => {
             const href = item.href as string;
-            const active = pathname === href || pathname.startsWith(`${href}/`);
+            const active = href === activeHref;
             const stateClass = active
               ? light
                 ? styles.activeLightLink
@@ -349,8 +357,7 @@ export function SiteHeader({
             >
               {mobilePrimaryLinks.map((item) => {
                 const href = item.href as string;
-                const active =
-                  pathname === href || pathname.startsWith(`${href}/`);
+                const active = href === activeHref;
                 const itemClass = active
                   ? light
                     ? styles.activePrimaryLight

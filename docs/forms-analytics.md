@@ -93,6 +93,7 @@ Custom events carry event names only; do not add form contents or contact detail
 Tracked events:
 
 - `consultation_cta_click` - primary consultation CTAs.
+- `workshop_home_cta_click` - "Request a place" in the home page workshop strip.
 - `client_portal_click` - Client Portal links.
 - `inquiry_submitted` - successful contact form delivery (`{ form: "booking" }` from the `/book` gate).
 - `phone_click` - a practice phone link is activated.

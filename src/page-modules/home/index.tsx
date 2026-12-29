@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import Image from "next/image";
 import { ActionGroup } from "@/components/action-group";
 import { CircularPortrait } from "@/components/circular-portrait";
@@ -37,6 +38,7 @@ import type {
   SiteSettings,
 } from "@/data/cms";
 import { HomeSpecialties } from "./specialties";
+import { HomeWorkshop } from "./workshop";
 import styles from "./styles.module.css";
 import { Sunlight } from "./sunlight";
 import { AuthorCard } from "@/components/author-card";
@@ -50,10 +52,13 @@ export function HomePage({
   home,
   site,
   about = null,
+  workshopSessions = [],
 }: {
   home: HomePageContent;
   site: SiteSettings | null;
   about?: AboutPageContent | null;
+  /** Upcoming workshop dates, soonest first. The strip hides without one. */
+  workshopSessions?: ComponentProps<typeof HomeWorkshop>["sessions"];
 }) {
   const availability = getAvailabilityContext(
     site?.availabilityStatus,
@@ -157,14 +162,22 @@ export function HomePage({
         </ImmersivePageHeaderContent>
         <ImmersivePageHeaderNavigation aria-label="Hero navigation">
           <ImmersivePageHeaderJumpLink
-            href="#home-specialties"
-            aria-label="Continue to therapy specialties"
+            href={
+              workshopSessions.length ? "#home-workshop" : "#home-specialties"
+            }
+            aria-label={
+              workshopSessions.length
+                ? "Continue to the couples workshop"
+                : "Continue to therapy specialties"
+            }
           >
             ↓
           </ImmersivePageHeaderJumpLink>
         </ImmersivePageHeaderNavigation>
       </ImmersivePageHeader>
       <HeaderSentinel />
+
+      <HomeWorkshop sessions={workshopSessions} />
 
       <HomeSpecialties specialties={home.specialties} />
 

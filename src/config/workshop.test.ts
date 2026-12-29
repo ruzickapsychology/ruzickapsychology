@@ -6,6 +6,7 @@ import {
   formatWorkshopTime,
   hasWorkshopCallout,
   workshopCalloutFor,
+  workshopNextSessionLine,
   workshopSessionOption,
 } from "./workshop";
 
@@ -22,6 +23,13 @@ describe("workshop callout", () => {
       "Next session: Friday, January 8, 5:00 PM to 6:30 PM.",
     );
     expect(card?.description).toContain("$175 per couple");
+  });
+
+  it("gives the home page strip the next date, or nothing without one", () => {
+    expect(workshopNextSessionLine([jan8])).toBe(
+      "Next session: Friday, January 8, 5:00 PM to 6:30 PM. $175 per couple.",
+    );
+    expect(workshopNextSessionLine([])).toBeNull();
   });
 
   it("falls back to the page when no date is scheduled", () => {
