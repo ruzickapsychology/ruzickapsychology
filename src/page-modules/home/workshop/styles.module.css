@@ -1,0 +1,10 @@
+.root {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.date {
+  margin-top: var(--space-4);
+  color: var(--color-fg);
+  font-weight: 600;
+}

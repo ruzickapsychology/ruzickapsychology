@@ -373,3 +373,23 @@
     display: none;
   }
 }
+
+/* Five menu items plus the button: tighten small laptops so none wraps. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .inner {
+    gap: var(--space-4);
+  }
+
+  .desktopNav {
+    gap: var(--space-4);
+    white-space: nowrap;
+  }
+
+  .desktopNav a {
+    letter-spacing: 0.05em;
+  }
+
+  .wordmark {
+    white-space: nowrap;
+  }
+}

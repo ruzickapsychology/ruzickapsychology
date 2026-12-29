@@ -364,10 +364,13 @@ test("home hero exposes bottom-anchored navigation to the next section", async (
     '[data-slot="immersive-page-header-navigation"]',
   );
   const jumpLink = page.getByRole("link", {
-    name: "Continue to therapy specialties",
+    name: /^Continue to (the couples workshop|therapy specialties)$/,
   });
 
-  await expect(jumpLink).toHaveAttribute("href", "#home-specialties");
+  await expect(jumpLink).toHaveAttribute(
+    "href",
+    /^#home-(workshop|specialties)$/,
+  );
 
   const [heroBox, navigationBox] = await Promise.all([
     hero.boundingBox(),
@@ -380,7 +383,7 @@ test("home hero exposes bottom-anchored navigation to the next section", async (
   ).toBe(32);
 
   await jumpLink.click();
-  await expect(page).toHaveURL(/#home-specialties$/);
+  await expect(page).toHaveURL(/#home-(workshop|specialties)$/);
 });
 
 test("footer uses the simplified three-part layout without services", async ({

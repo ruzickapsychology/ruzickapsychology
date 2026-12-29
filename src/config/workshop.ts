@@ -39,6 +39,13 @@ export const WORKSHOP_CALLOUT_PAGES: Readonly<
   },
 };
 
+/** Home page strip: short version of the approved card copy. */
+export const WORKSHOP_HOME_COPY = {
+  eyebrow: "Small-group couples workshop",
+  title: "Stronger Together",
+  text: "A 90-minute, skills-based evening with Dr. Ruzicka for up to 6 couples. Practice a structured conversation privately with your partner and leave with tools to use at home.",
+} as const;
+
 type Session = { startsAt: string; endsAt: string };
 
 const sessionDay = new Intl.DateTimeFormat("en-US", {
@@ -94,13 +101,20 @@ export function workshopCalloutFor(
 ): { title: string; description: string; href: string } | null {
   const copy = WORKSHOP_CALLOUT_PAGES[path];
   if (!copy) return null;
-  const next = sessions[0];
-  const details = next
-    ? `Next session: ${formatWorkshopSession(next)}. $175 per couple.`
-    : "$175 per couple. See the page for upcoming dates.";
+  const details =
+    workshopNextSessionLine(sessions) ??
+    "$175 per couple. See the page for upcoming dates.";
   return {
     title: copy.title,
     description: `${copy.text} ${details}`,
     href: WORKSHOP_PAGE_PATH,
   };
+}
+
+/** "Next session: Friday, January 8, 5:00 PM to 6:30 PM. $175 per couple." */
+export function workshopNextSessionLine(sessions: readonly Session[]) {
+  const next = sessions[0];
+  return next
+    ? `Next session: ${formatWorkshopSession(next)}. $175 per couple.`
+    : null;
 }

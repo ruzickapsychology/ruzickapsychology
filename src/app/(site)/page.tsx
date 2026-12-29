@@ -1,14 +1,29 @@
 import { notFound } from "next/navigation";
-import { getAboutPage, getHomePage, getSiteSettings } from "@/data/cms";
+import { upcomingSessions } from "@/config/seo";
+import { WORKSHOP_SERVICE_SLUG } from "@/config/workshop";
+import {
+  getAboutPage,
+  getHomePage,
+  getServicePage,
+  getSiteSettings,
+} from "@/data/cms";
 import { HomePage } from "@/page-modules/home";
 
 export default async function HomeRoute() {
-  const [home, site, about] = await Promise.all([
+  const [home, site, about, workshop] = await Promise.all([
     getHomePage(),
     getSiteSettings(),
     getAboutPage(),
+    getServicePage(WORKSHOP_SERVICE_SLUG),
   ]);
   if (!home) notFound();
 
-  return <HomePage home={home} site={site} about={about} />;
+  return (
+    <HomePage
+      home={home}
+      site={site}
+      about={about}
+      workshopSessions={workshop ? upcomingSessions(workshop) : []}
+    />
+  );
 }
